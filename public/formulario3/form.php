@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario para crear contraseñas</title>
+</head>
+<body>
+    <h1>Formulario para crear contraseñas</h1>
+
+    <form action="procesar.php" method="post">
+        <label for="password">Crea tu contraseña:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <label for="confirm_password">Confirma tu contraseña:</label><br>
+        <input type="password" id="confirm_password" name="confirm_password" required><br><br>
+
+        <p>Ayuda: La contraseña debe contener:</p>
+        <ul>
+            <li>Al menos una letra minúscula,</li>
+            <li>Al menos una letra mayúscula,</li>
+            <li>Al menos un número,</li>
+            <li>Al menos un caracter especial,</li>
+            <li>No puede contener espacios en blanco ni saltos de línea</li>
+            <li>Debe tener una longitud mínima de 8 y 24 caracteres como máximo.</li>
+        </ul>
+
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
