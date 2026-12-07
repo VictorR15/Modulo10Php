@@ -1,0 +1,45 @@
+<?php
+function verificarSesionActiva($rutaLogin = 'login-form.php')
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_set_cookie_params([
+            'lifetime' => 0,
+            'path'     => ini_get('session.cookie_path') ?: '/',
+            'domain'   => ini_get('session.cookie_domain') ?: '',
+            'secure'   => (bool) ini_get('session.cookie_secure'),
+            'httponly' => (bool) ini_get('session.cookie_httponly'),
+            'samesite' => ini_get('session.cookie_samesite') ?: 'Lax',
+        ]);
+        session_start();
+    }
+
+    $tiempo_inactividad = (30 * 60);
+
+    if (isset($_SESSION['ultima_actividad'])) {
+        $inactivo = time() - $_SESSION['ultima_actividad'];
+
+        if ($inactivo > $tiempo_inactividad) {
+            $_SESSION = [];
+            if (ini_get('session.use_cookies')) {
+                $params = session_get_cookie_params();
+                setcookie(
+                    session_name(), '',
+                    [
+                        'expires'  => time() - 42000,
+                        'path'     => $params['path'],
+                        'domain'   => $params['domain'],
+                        'secure'   => $params['secure'],
+                        'httponly' => $params['httponly'],
+                        'samesite' => $params['samesite'] ?? 'Lax',
+                    ]
+                );
+            }
+            session_destroy();
+
+            header('Location: ' . $rutaLogin . '?expirada=1');
+            exit;
+        }
+    }
+
+    $_SESSION['ultima_actividad'] = time();
+}
